@@ -12,6 +12,14 @@ from src.view.principal_view import PrincipalView
 # Função principal da aplicação, que recebe o objeto pagina do Flet
 def main(pagina: ft.Page):
 
+     # Função chamada toda vez que o usuário clica em algum botão da barra de navegação inferior
+    def barra_navegacao(componente):
+        item_clicado = componente.control.selected_index
+        if item_clicado == 1:
+        elif item_clicado == 4:
+            pagina.navigate("/sair") 
+
+
     # Função responsável por controlar a navegação entre as telas do aplicativo
     def roteamento(e=None):
 
@@ -51,18 +59,26 @@ def main(pagina: ft.Page):
     )
     
 
-    # Atualiza a interface gráfica da aplicação
+    
+        # Atualiza a interface gráfica para mostrar na janela as alterações feitas
     pagina.update()
 
-    # Define a função de roteamento para ser executada quando a rota mudar
+
+
+
+    # Define que toda vez que a rota da página mudar, a função 'roteamento' deve ser executada
     pagina.on_route_change = roteamento
 
-    # Executa o roteamento inicial para exibir a tela correspondente
-    roteamento()    
 
-    # Direciona o usuário para a tela de cadastro
+
+
+    # Executa o roteamento uma primeira vez ao abrir o programa para carregar a tela inicial
+    roteamento()
+
+
+    # Força o aplicativo a iniciar diretamente na rota "/login"
     pagina.navigate("/cadastro")
 
 
-# Inicia a execução da aplicação Flet
+# Inicia e executa o aplicativo Flet chamando a função 'main'
 ft.run(main)
