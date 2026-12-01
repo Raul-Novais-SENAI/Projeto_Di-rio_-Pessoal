@@ -8,41 +8,69 @@ class PrincipalView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/principal"
-        self.bgcolor = "#FF0000"
+        self.bgcolor = "#000000"
         self.scroll = ft.ScrollMode.AUTO
 
         dados_usuario = pagina.session.store.get("usuario_logado") or {}
         self.login_atual = dados_usuario.get("login") or dados_usuario.get("usuario") or "Raul"
         self.id_editando = None
 
-        self.campo_titulo = ft.TextField(label="Título", expand=True)
+        self.campo_titulo = ft.TextField(
+            label="Título",
+            expand=True,
+            color="#FFFFFF",
+            label_style=ft.TextStyle(color="#FFFFFF"),
+        )
         self.campo_data = ft.TextField(
             label="Data (AAAA-MM-DD)",
             value=str(date.today()),
             width=180,
+            color="#FFFFFF",
+            label_style=ft.TextStyle(color="#FFFFFF"),
         )
         self.campo_conteudo = ft.TextField(
             label="Conteúdo",
             multiline=True,
             min_lines=3,
             max_lines=6,
+            color="#FFFFFF",
+            label_style=ft.TextStyle(color="#FFFFFF"),
         )
 
-        self.btn_salvar = ft.Button(content="Salvar entrada", on_click=self.salvar)
-        self.btn_limpar = ft.Button(content="Limpar", on_click=self.limpar)
+        self.btn_salvar = ft.Button(
+            content=ft.Text("Salvar entrada", color="#FFFFFF"),
+            on_click=self.salvar,
+        )
+        self.btn_limpar = ft.Button(
+            content=ft.Text("Limpar", color="#FFFFFF"),
+            on_click=self.limpar,
+        )
 
         self.campo_busca = ft.TextField(
             label="Buscar palavra-chave (título ou conteúdo)",
             expand=True,
             on_submit=self.buscar,
+            color="#FFFFFF",
+            label_style=ft.TextStyle(color="#FFFFFF"),
         )
-        self.btn_buscar = ft.Button(content="Buscar", on_click=self.buscar)
-        self.btn_limpar_busca = ft.Button(content="Mostrar tudo", on_click=self.limpar_busca)
+        self.btn_buscar = ft.Button(
+            content=ft.Text("Buscar", color="#FFFFFF"),
+            on_click=self.buscar,
+        )
+        self.btn_limpar_busca = ft.Button(
+            content=ft.Text("Mostrar tudo", color="#FFFFFF"),
+            on_click=self.limpar_busca,
+        )
 
         self.lista_entradas = ft.Column(spacing=10)
 
         self.controls = [
-            ft.Text(f"Diário Pessoal — {self.login_atual}", size=20, weight=ft.FontWeight.BOLD),
+            ft.Text(
+                f"Diário Pessoal — {self.login_atual}",
+                size=20,
+                weight=ft.FontWeight.BOLD,
+                color="#FFFFFF",
+            ),
             ft.Row([self.campo_titulo, self.campo_data]),
             self.campo_conteudo,
             ft.Row([self.btn_salvar, self.btn_limpar]),
@@ -54,7 +82,7 @@ class PrincipalView(ft.View):
         self.carregar_entradas()
 
     def _avisar(self, texto: str, cor: str = "#333333"):
-        snackbar = ft.SnackBar(content=ft.Text(texto), bgcolor=cor)
+        snackbar = ft.SnackBar(content=ft.Text(texto, color="#FFFFFF"), bgcolor=cor)
         self.pagina.overlay.append(snackbar)
         snackbar.open = True
         self.pagina.update()
@@ -64,7 +92,7 @@ class PrincipalView(ft.View):
         self.campo_titulo.value = ""
         self.campo_data.value = str(date.today())
         self.campo_conteudo.value = ""
-        self.btn_salvar.content = "Salvar entrada"
+        self.btn_salvar.content = ft.Text("Salvar entrada", color="#FFFFFF")
         self.pagina.update()
 
     def salvar(self, e):
@@ -73,7 +101,7 @@ class PrincipalView(ft.View):
         conteudo = (self.campo_conteudo.value or "").strip()
 
         if not titulo or not data_str or not conteudo:
-            self._avisar("Preencha título, data e conteúdo!", "#901aa0")
+            self._avisar("Preencha título, data e conteúdo!", "#2b112f")
             return
 
         if self.id_editando is None:
@@ -102,7 +130,7 @@ class PrincipalView(ft.View):
         self.campo_titulo.value = registro["titulo"] or ""
         self.campo_data.value = str(registro["data"])
         self.campo_conteudo.value = registro["conteudo"] or ""
-        self.btn_salvar.content = "Atualizar entrada"
+        self.btn_salvar.content = ft.Text("Atualizar entrada", color="#FFFFFF")
         self.pagina.update()
 
     def excluir(self, id_diario: int):
@@ -118,7 +146,7 @@ class PrincipalView(ft.View):
 
         if not registros:
             self.lista_entradas.controls.append(
-                ft.Text("Nenhuma entrada encontrada para esse filtro.", italic=True)
+                ft.Text("Nenhuma entrada encontrada para esse filtro.", italic=True, color="#FFFFFF")
             )
         else:
             for reg in registros:
@@ -129,19 +157,19 @@ class PrincipalView(ft.View):
                         content=ft.Column([
                             ft.Row(
                                 [
-                                    ft.Text(reg["titulo"] or "(Sem título)", weight=ft.FontWeight.BOLD, size=16),
-                                    ft.Text(f"#{id_atual} | {reg['data']}", size=12),
+                                    ft.Text(reg["titulo"] or "(Sem título)", weight=ft.FontWeight.BOLD, size=16, color="#FFFFFF"),
+                                    ft.Text(f"#{id_atual} | {reg['data']}", size=12, color="#FFFFFF"),
                                 ],
                                 alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                             ),
-                            ft.Text(reg["conteudo"] or ""),
+                            ft.Text(reg["conteudo"] or "", color="#FFFFFF"),
                             ft.Row([
                                 ft.TextButton(
-                                    "Editar",
+                                    content=ft.Text("Editar", color="#FFFFFF"),
                                     on_click=lambda e, item=reg: self.preparar_edicao(item),
                                 ),
                                 ft.TextButton(
-                                    "Excluir",
+                                    content=ft.Text("Excluir", color="#FFFFFF"),
                                     on_click=lambda e, eid=id_atual: self.excluir(eid),
                                 ),
                             ]),

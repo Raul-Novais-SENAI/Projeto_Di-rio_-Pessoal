@@ -13,7 +13,7 @@ class CadastroLoginView(ft.View):
 
         titulo = ft.Text(
             value="Diário do Raul 📔🖊",
-            size=50,
+            size=30,
             weight=ft.FontWeight.BOLD,
             font_family="CursivaRefinada",
             text_align=ft.TextAlign.CENTER,
@@ -74,7 +74,7 @@ class CadastroLoginView(ft.View):
             botao_entrar,
         ]
 
-    def _avisar(self, mensagem: str, cor: str = "#A600FF"):
+    def _avisar(self, mensagem: str, cor: str = "#000000"):
         snackbar = ft.SnackBar(
             content=ft.Text(mensagem, font_family="CursivaRefinada"),
             bgcolor=cor,
@@ -120,4 +120,4 @@ class CadastroLoginView(ft.View):
             self._avisar("Login realizado com sucesso!", "#1aa01a")
             self._salvar_sessao_e_abrir_diario(login_confirmado)
         else:
-            self._avisar("Login ou senha inválidos.", "#ff0000")
+            self._avisar("Login ou senha inválidos.", "#96901a")
