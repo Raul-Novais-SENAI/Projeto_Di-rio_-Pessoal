@@ -4,6 +4,12 @@ from src.view.principal_view import PrincipalView
 
 
 def main(pagina: ft.Page):
+    pagina.title = "Diário do Raul"
+    pagina.fonts = {
+        "CursivaRefinada": "https://github.com/google/fonts/raw/main/ofl/dancingscript/DancingScript%5Bwght%5D.ttf",
+    }
+    pagina.theme = ft.Theme(font_family="CursivaRefinada")
+
     def ao_mudar_navegacao(evento):
         indice = evento.control.selected_index
         if indice == 0:
@@ -28,17 +34,13 @@ def main(pagina: ft.Page):
 
         if pagina.route == "/cadastro":
             view = CadastroLoginView(pagina)
-            view.navigation_bar = barra_navegacao
-            pagina.views.append(view)
         elif pagina.route in ("/login", "/principal"):
             view = PrincipalView(pagina)
-            view.navigation_bar = barra_navegacao
-            pagina.views.append(view)
         else:
             view = CadastroLoginView(pagina)
-            view.navigation_bar = barra_navegacao
-            pagina.views.append(view)
 
+        view.navigation_bar = barra_navegacao
+        pagina.views.append(view)
         pagina.update()
 
     pagina.on_route_change = roteamento
