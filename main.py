@@ -13,16 +13,13 @@ def main(pagina: ft.Page):
     def ao_mudar_navegacao(evento):
         indice = evento.control.selected_index
         if indice == 0:
-            pagina.navigate("/cadastro")
-        elif indice == 1:
             pagina.navigate("/principal")
-        elif indice == 2:
+        elif indice == 1:
             pagina.session.store.set("usuario_logado", None)
             pagina.navigate("/cadastro")
 
-    barra_navegacao = ft.NavigationBar(
+    barra_navegacao_diario = ft.NavigationBar(
         destinations=[
-            ft.NavigationBarDestination(icon=ft.Icons.PERSON_ADD, label="Cadastro"),
             ft.NavigationBarDestination(icon=ft.Icons.BOOK, label="Diário"),
             ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair"),
         ],
@@ -32,14 +29,16 @@ def main(pagina: ft.Page):
     def roteamento(e=None):
         pagina.views.clear()
 
-        if pagina.route == "/cadastro":
+        if pagina.route in ("/cadastro", "/login"):
             view = CadastroLoginView(pagina)
-        elif pagina.route in ("/login", "/principal"):
+            view.navigation_bar = None
+        elif pagina.route == "/principal":
             view = PrincipalView(pagina)
+            view.navigation_bar = barra_navegacao_diario
         else:
             view = CadastroLoginView(pagina)
+            view.navigation_bar = None
 
-        view.navigation_bar = barra_navegacao
         pagina.views.append(view)
         pagina.update()
 

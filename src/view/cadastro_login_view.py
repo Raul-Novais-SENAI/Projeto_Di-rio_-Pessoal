@@ -7,7 +7,7 @@ class CadastroLoginView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/cadastro"
-        self.bgcolor = "#B0A47B"
+        self.bgcolor = "#B0A579"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
@@ -24,7 +24,7 @@ class CadastroLoginView(ft.View):
             width=250,
             border_width=3,          # Grossura da borda normal (padrão costuma ser 1)
             focused_border_width=4,  # Grossura quando o campo está focado/clicado
-            border_color="#FFFFFF",
+            border_color="#000000",
             focused_border_color="#FFFFFF",
             text_style=ft.TextStyle(font_family="CursivaRefinada"),
             label_style=ft.TextStyle(font_family="CursivaRefinada"),
@@ -38,7 +38,7 @@ class CadastroLoginView(ft.View):
             obscuring_character="🔑",
             border_width=3,          # Grossura da borda normal
             focused_border_width=4,  # Grossura quando o campo está focado/clicado
-            border_color="#FFFFFF",
+            border_color="#000000",
             focused_border_color="#FFFFFF",
             text_style=ft.TextStyle(font_family="CursivaRefinada"),
             label_style=ft.TextStyle(font_family="CursivaRefinada"),
@@ -47,7 +47,7 @@ class CadastroLoginView(ft.View):
         botao_cadastrar = ft.Button(
             content=ft.Text(
                 "CADASTRAR",
-                color="#3C3520",
+                color="#000000",
                 font_family="CursivaRefinada",
                 text_align=ft.TextAlign.CENTER,
             ),
@@ -58,23 +58,12 @@ class CadastroLoginView(ft.View):
         botao_entrar = ft.Button(
             content=ft.Text(
                 "ENTRAR (JÁ TENHO CADASTRO)",
-                color="#3C3520",
+                color="#000000",
                 font_family="CursivaRefinada",
                 text_align=ft.TextAlign.CENTER,
             ),
             width=250,
             on_click=self.entrar,
-        )
-
-        botao_ir_diario = ft.Button(
-            content=ft.Text(
-                "IR PARA O DIÁRIO",
-                color="#3C3520",
-                font_family="CursivaRefinada",
-                text_align=ft.TextAlign.CENTER,
-            ),
-            width=250,
-            on_click=self.ir_para_diario,
         )
 
         self.controls = [
@@ -83,7 +72,6 @@ class CadastroLoginView(ft.View):
             self.campo_senha,
             botao_cadastrar,
             botao_entrar,
-            botao_ir_diario,
         ]
 
     def _avisar(self, mensagem: str, cor: str = "#A600FF"):
@@ -133,6 +121,3 @@ class CadastroLoginView(ft.View):
             self._salvar_sessao_e_abrir_diario(login_confirmado)
         else:
             self._avisar("Login ou senha inválidos.", "#ff0000")
-
-    def ir_para_diario(self, e):
-        self.pagina.navigate("/principal")
