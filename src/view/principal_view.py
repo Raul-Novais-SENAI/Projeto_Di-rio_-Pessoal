@@ -8,7 +8,7 @@ class PrincipalView(ft.View):
         super().__init__()
         self.pagina = pagina
         self.route = "/principal"
-        self.bgcolor = "#F1EEC9"
+        self.bgcolor = "#FF0000"
         self.scroll = ft.ScrollMode.AUTO
 
         dados_usuario = pagina.session.store.get("usuario_logado") or {}
